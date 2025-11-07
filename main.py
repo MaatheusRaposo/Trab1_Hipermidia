@@ -43,7 +43,7 @@ while True:
 
     if action == "movimentar":
         direction = input("Para onde deseja ir: ").lower().strip()
-        current_room = rooms[current_room].mov(direction, rooms)
+        current_room = rooms[current_room].mov(player, direction, rooms)
 
     elif action == "usar":
 
@@ -65,8 +65,7 @@ while True:
 
         elif item_action == "usar":
             nome_item = input("Qual item deseja usar: ")
-            if player.useItem(rooms[current_room], nome_item):
-                rooms[current_room] = rooms[exit_room]
+            player.useItem(rooms[current_room], nome_item)
 
 
     elif action == "sair":

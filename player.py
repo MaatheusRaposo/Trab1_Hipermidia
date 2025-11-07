@@ -2,6 +2,8 @@ class Player:
     def __init__(self, max_itens):
         self.inventory = []
         self.max_itens = max_itens
+        self.chave_usada = False
+        self.corda_usada = False
 
     def getItem(self, room, nome_item):
         if nome_item in room.itens:
@@ -55,7 +57,7 @@ class Player:
     def useItem(self, room, nome_item):
         if not room.use:
             print("Nao ha nada para ser usado aqui")
-            return False
+            return 
 
         for use in room.use:
             if use["item"] == nome_item:
@@ -67,12 +69,13 @@ class Player:
                         if nome_item in item:
                             self.inventory.remove(nome_item)
                             print(f"{nome_item} foi removido do inventario")
-                            return False
+                            return 
                 
                 elif action == "abrir nova direção":
-                    print("Voce encontrou um caminho secreto para a saida")
-                    return True
+                    if nome_item == "chave_prata":
+                        self.chave_usada = True
+                    elif nome_item == "corda_longa":
+                        self.corda_usada = True
                 
         print("Este item nao pode ser usado aqui")
-        return False
 

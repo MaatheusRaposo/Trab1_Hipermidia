@@ -24,7 +24,7 @@ class Room:
                 print(f"Pode usar o item: {item}")
 
 
-    def mov(self, direction, rooms):
+    def mov(self, player, direction, rooms):
         if direction not in self.connections:
             print("Direcao invalida")
             return self.name
@@ -35,7 +35,21 @@ class Room:
             print("Direcao invalida")
             return self.name
         
+        if self.name == "sala_de_jantar" and direction == "west":
+            # Verifica se o jogador tem (ou já usou) a chave prata
+            if not player.chave_usada:
+                print("A porta para o oeste está trancada. Parece precisar de uma chave prateada.")
+                return self.name  # não move o jogador
+        
+        if self.name == "escadaria_secreta" and direction == "down":
+            # Verifica se o jogador tem (ou já usou) a chave prata
+            if not player.corda_usada:
+                print("Voce nao pode descer. Parece precisar de uma corda longa.")
+                return self.name  # não move o jogador
+
+        # Caso contrário, movimento é permitido
         return destiny
+    
 
     def removeItem(self, nome_item):
         for item in self.itens:
